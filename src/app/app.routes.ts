@@ -7,7 +7,8 @@ import { Home } from '../app/pages/home/home';
 export const routes: Routes = [
   {
     path: '',
-    component: Home
+    component: Home,
+     pathMatch: 'full'
   },
   {
     path: '**',

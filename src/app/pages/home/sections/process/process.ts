@@ -14,7 +14,7 @@ export class Process {
       title: 'Inspection & Cleaning',
       description:
         'The tyre casing is inspected and cleaned to determine its suitability for retreading.',
-      image: 'images/logo.jpeg',
+      image: 'images/01_4.jpeg',
       alt: 'Technician inspecting and cleaning a tyre casing',
       imageAvailable: true
     },

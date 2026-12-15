@@ -1,0 +1,57 @@
+<section class="experience-section" id="experience">
+
+  <div
+    class="container experience-grid"
+    [class.has-images]="experienceImages.length > 0">
+
+    <!-- Experience Content -->
+
+    <div class="experience-content">
+
+      <div class="section-label">
+        <span></span>
+        OUR EXPERIENCE
+      </div>
+
+      <div class="experience-stat">
+
+        <h2>{{ experience.years }}</h2>
+
+        <p>{{ experience.label }}</p>
+
+      </div>
+
+      <h3>{{ experience.title }}</h3>
+
+      <p class="description">
+        {{ experience.description }}
+      </p>
+
+      <a href="#contact" class="experience-btn">
+        Talk to Our Team
+      </a>
+
+    </div>
+
+    <!-- Original Worker Photographs -->
+
+    @if (experienceImages.length > 0) {
+
+      <div class="experience-images">
+
+        @for (image of experienceImages; track image.src) {
+
+          <img
+            [src]="image.src"
+            [alt]="image.alt"
+            loading="lazy">
+
+        }
+
+      </div>
+
+    }
+
+  </div>
+
+</section>

@@ -28,16 +28,21 @@ export class Gallery {
       folder: 'bus',
       images: [
         'bus.jpeg',
-        'bus-02.webp',
-        'bus-03.webp'
+        'bus2.jpeg',
+        'bus3.jpeg',
+        'bus4.jpeg',
       ]
     },
     {
-      category: 'Truck Tyres',
-      folder: 'truck',
+      category: 'JCB Tyres',
+      folder: 'jcb',
       images: [
-        'truck-01.webp',
-        'truck-02.webp'
+        'jcb.jpeg',
+        'jcb2.jpeg',
+        'jcb3.jpeg',
+        'jcb4.jpeg',
+        'jcb5.jpeg',
+        
       ]
     },
     {
@@ -53,24 +58,27 @@ export class Gallery {
       category: 'Mining Tyres',
       folder: 'mining',
       images: [
-        'mining-01.webp',
-        'mining-02.webp'
+        'min.jpeg',
+        'min2.jpeg',
+        'min3.jpeg',
+        'min4.jpeg'
       ]
     },
     {
       category: 'Heavy Duty Tyres',
       folder: 'heavy-duty',
       images: [
-        'heavy-duty-01.webp',
-        'heavy-duty-02.webp'
+        'hd_1.jpeg',
+        'hd_2.jpeg',
+        'hd_3.jpeg'
       ]
     },
     {
-      category: 'OTR Tyres',
+      category: 'OTR  Tyres',
       folder: 'otr',
       images: [
-        'otr-01.webp',
-        'otr-02.webp'
+        'otr.jpeg',
+        
       ]
     }
   ];

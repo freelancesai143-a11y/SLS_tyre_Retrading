@@ -18,9 +18,10 @@ import { effect, untracked } from '@angular/core';
 import { Gallery } from './sections/gallery/gallery';
 import { Faq } from './sections/faq/faq';
 import { Contact } from './sections/contact/contact';
+import { Experience } from './sections/experience/experience';
 
 @Component({
-  imports: [ReactiveFormsModule,Hero,Benefits, About, Services, Process, TyreSizes, Gallery, Faq, Contact], 
+  imports: [ReactiveFormsModule,Hero,Benefits, About, Services, Process, TyreSizes, Gallery, Faq, Contact, Experience], 
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',
