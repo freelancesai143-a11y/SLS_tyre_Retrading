@@ -19,9 +19,12 @@ import { Gallery } from './sections/gallery/gallery';
 import { Faq } from './sections/faq/faq';
 import { Contact } from './sections/contact/contact';
 import { Experience } from './sections/experience/experience';
+import { TyreShowcase } from './sections/tyre-showcase/tyre-showcase';
+import { Testimonials } from './sections/testimonials/testimonials';
+import { CustomerFeedback } from './sections/customer-feedback/customer-feedback';
 
 @Component({
-  imports: [ReactiveFormsModule,Hero,Benefits, About, Services, Process, TyreSizes, Gallery, Faq, Contact, Experience], 
+  imports: [ReactiveFormsModule,Hero,Benefits, About, Services, Process, Faq, Contact, Experience, TyreShowcase,Testimonials,CustomerFeedback ], 
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',

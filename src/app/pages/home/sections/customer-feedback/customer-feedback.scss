@@ -1,0 +1,292 @@
+.customer-feedback-section {
+  padding: 80px 0;
+  background: #ffffff;
+  scroll-margin-top: 100px;
+}
+
+.section-heading {
+  text-align: center;
+  max-width: 700px;
+  margin: 0 auto 35px;
+
+  .eyebrow {
+    color: #b65b00;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  h2 {
+    color: #111c32;
+    font-size: clamp(28px, 4vw, 38px);
+    font-weight: 800;
+    margin: 12px 0;
+  }
+
+  p {
+    color: #5d6872;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+}
+
+// FEEDBACK CARD
+
+.feedback-card {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 35px;
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-top: 4px solid #f79421;
+  border-radius: 14px;
+  box-shadow: 0 8px 30px rgba(17, 28, 50, 0.08);
+}
+
+// STAR RATING
+
+.rating-section {
+  text-align: center;
+  background: #f6f7f5;
+  padding: 25px 15px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+
+  h3 {
+    font-size: 19px;
+    color: #111c32;
+    margin: 0 0 12px;
+  }
+}
+
+.rating-stars {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.star-button {
+  border: none;
+  background: transparent;
+  font-size: 42px;
+  color: #d1d5db;
+  cursor: pointer;
+  padding: 0 3px;
+  line-height: 1.2;
+  transition: transform 0.2s, color 0.2s;
+
+  &.active {
+    color: #f79421;
+  }
+
+  &:hover {
+    color: #f79421;
+    transform: scale(1.15);
+  }
+}
+
+.rating-label {
+  color: #111c32;
+  font-size: 15px;
+  font-weight: 600;
+  margin: 12px 0 0;
+}
+
+// FORM GRID
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.full-width {
+  grid-column: 1 / -1;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+
+  label {
+    color: #111c32;
+    font-size: 14px;
+    font-weight: 600;
+
+    span {
+      color: #dc2626;
+    }
+  }
+
+  input,
+  select,
+  textarea {
+    box-sizing: border-box;
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #d9dde3;
+    border-radius: 6px;
+    background: #ffffff;
+    color: #263547;
+    font-size: 16px;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s;
+
+    &:focus {
+      border-color: #f79421;
+      box-shadow: 0 0 0 3px rgba(247, 148, 33, 0.12);
+    }
+
+    &.invalid {
+      border-color: #dc2626;
+    }
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 125px;
+  }
+}
+
+// VALIDATION
+
+.error-message {
+  display: block;
+  color: #dc2626;
+  font-size: 12px;
+  margin-top: 4px;
+}
+
+.feedback-counter {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.character-count {
+  color: #5d6872;
+  font-size: 12px;
+  margin-left: auto;
+}
+
+// PERMISSION CHECKBOX
+
+.consent-group {
+  background: #f6f7f5;
+  padding: 15px;
+  border-radius: 6px;
+
+  label {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    cursor: pointer;
+  }
+
+  input {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    accent-color: #f79421;
+    margin-top: 2px;
+  }
+
+  span {
+    color: #5d6872;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+}
+
+// BUTTONS
+
+.form-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 25px;
+}
+
+.submit-button,
+.reset-button {
+  border-radius: 6px;
+  padding: 14px 20px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.submit-button {
+  flex: 1;
+  border: 1px solid #111c32;
+  background: #111c32;
+  color: #ffffff;
+
+  &:hover {
+    background: #f79421;
+    border-color: #f79421;
+    color: #111c32;
+  }
+}
+
+.reset-button {
+  border: 1px solid #d1d5db;
+  background: #ffffff;
+  color: #111c32;
+
+  &:hover {
+    background: #f6f7f5;
+  }
+}
+
+button:focus-visible {
+  outline: 3px solid #f79421;
+  outline-offset: 3px;
+}
+
+.form-note {
+  text-align: center;
+  font-size: 12px;
+  color: #5d6872;
+  line-height: 1.6;
+  margin-top: 18px;
+}
+
+// MOBILE RESPONSIVE
+
+@media (max-width: 600px) {
+
+  .customer-feedback-section {
+    padding: 45px 0;
+  }
+
+  .feedback-card {
+    padding: 20px 15px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .star-button {
+    font-size: 34px;
+  }
+
+  .rating-stars {
+    gap: 4px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .submit-button,
+  .reset-button {
+    width: 100%;
+  }
+
+}

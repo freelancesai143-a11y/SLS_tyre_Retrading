@@ -1,0 +1,257 @@
+<section
+  class="customer-feedback-section"
+  id="customer-feedback"
+>
+
+  <div class="container">
+
+    <!-- SECTION HEADING -->
+
+    <div class="section-heading">
+
+      <span class="eyebrow">CUSTOMER FEEDBACK</span>
+
+      <h2>Share Your Experience</h2>
+
+      <p>
+        Your feedback helps us improve our services
+        and better understand your requirements.
+      </p>
+
+    </div>
+
+    <div class="feedback-card">
+
+      <form
+        [formGroup]="feedbackForm"
+        (ngSubmit)="submitFeedback()"
+        novalidate
+      >
+
+        <!-- STAR RATING -->
+
+        <div class="rating-section">
+
+          <h3>How was your experience?</h3>
+
+          <div
+            class="rating-stars"
+            role="group"
+            aria-label="Service rating"
+          >
+
+            @for (star of stars; track star) {
+
+              <button
+                type="button"
+                class="star-button"
+                [class.active]="star <= currentRating"
+                [attr.aria-label]="star + ' out of 5 stars'"
+                [attr.aria-pressed]="star === currentRating"
+                (click)="setRating(star)"
+              >
+                ★
+              </button>
+
+            }
+
+          </div>
+
+          <p class="rating-label">
+
+            {{ ratingLabels[currentRating] }}
+
+          </p>
+
+          @if (f.rating.invalid && submitted) {
+
+            <small class="error-message">
+              Please select a star rating.
+            </small>
+
+          }
+
+        </div>
+
+        <div class="form-grid">
+
+          <!-- CUSTOMER NAME -->
+
+          <div class="form-group">
+
+            <label for="feedback-name">
+              Full Name <span>*</span>
+            </label>
+
+            <input
+              type="text"
+              id="feedback-name"
+              formControlName="name"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              maxlength="80"
+              [class.invalid]="f.name.invalid && f.name.touched"
+            >
+
+            @if (f.name.invalid && f.name.touched) {
+
+              <small class="error-message">
+                Please enter your name.
+              </small>
+
+            }
+
+          </div>
+
+          <!-- COMPANY NAME -->
+
+          <div class="form-group">
+
+            <label for="feedback-company">
+              Company Name (Optional)
+            </label>
+
+            <input
+              type="text"
+              id="feedback-company"
+              formControlName="company"
+              placeholder="Enter your company name"
+              autocomplete="organization"
+              maxlength="100"
+            >
+
+          </div>
+
+          <!-- TYRE CATEGORY -->
+
+          <div class="form-group full-width">
+
+            <label for="feedback-category">
+              Tyre Category <span>*</span>
+            </label>
+
+            <select
+              id="feedback-category"
+              formControlName="category"
+              [class.invalid]="
+                f.category.invalid && f.category.touched
+              "
+            >
+
+              <option value="" disabled>
+                Select your tyre category
+              </option>
+
+              @for (category of categories; track category) {
+
+                <option [value]="category">
+                  {{ category }}
+                </option>
+
+              }
+
+            </select>
+
+            @if (f.category.invalid && f.category.touched) {
+
+              <small class="error-message">
+                Please select a tyre category.
+              </small>
+
+            }
+
+          </div>
+
+          <!-- CUSTOMER FEEDBACK -->
+
+          <div class="form-group full-width">
+
+            <label for="feedback-message">
+              Your Feedback <span>*</span>
+            </label>
+
+            <textarea
+              id="feedback-message"
+              formControlName="feedback"
+              rows="5"
+              maxlength="500"
+              placeholder="Tell us about your experience with our service..."
+              [class.invalid]="
+                f.feedback.invalid && f.feedback.touched
+              "
+            ></textarea>
+
+            <div class="feedback-counter">
+
+              @if (f.feedback.invalid && f.feedback.touched) {
+
+                <small class="error-message">
+                  Please enter your feedback.
+                </small>
+
+              }
+
+              <small class="character-count">
+                {{ f.feedback.value.length }}/500
+              </small>
+
+            </div>
+
+          </div>
+
+          <!-- PUBLISHING PERMISSION -->
+
+          <div class="consent-group full-width">
+
+            <label for="publish-consent">
+
+              <input
+                type="checkbox"
+                id="publish-consent"
+                formControlName="publishConsent"
+              >
+
+              <span>
+                I allow SLS Tyre Retreading Unit to publish
+                my name, rating and feedback on its website.
+              </span>
+
+            </label>
+
+          </div>
+
+        </div>
+
+        <!-- BUTTONS -->
+
+        <div class="form-actions">
+
+          <button
+            type="submit"
+            class="submit-button"
+          >
+            Send Feedback via WhatsApp
+          </button>
+
+          <button
+            type="button"
+            class="reset-button"
+            (click)="resetForm()"
+          >
+            Clear Form
+          </button>
+
+        </div>
+
+        <p class="form-note">
+          Your feedback will open in WhatsApp.
+          Please press Send to share it with our team.
+        </p>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>

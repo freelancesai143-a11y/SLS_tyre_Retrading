@@ -1,0 +1,180 @@
+<section class="testimonials-section" id="testimonials">
+
+  <div class="container">
+
+    <!-- SECTION HEADING -->
+
+    <div class="section-heading">
+
+      <span class="eyebrow">
+        CUSTOMER TESTIMONIALS
+      </span>
+
+      <h2>What Our Customers Say</h2>
+
+      <p>
+        Discover the experiences of our valued customers
+        who choose SLS Tyre Retreading Unit.
+      </p>
+
+    </div>
+
+    <!-- TESTIMONIAL CARDS -->
+
+    <div class="testimonials-grid">
+
+      @for (
+        testimonial of visibleTestimonials;
+        track testimonial.id
+      ) {
+
+        <article class="testimonial-card">
+
+          <span class="quote-icon" aria-hidden="true">
+            “
+          </span>
+
+          <!-- STAR RATING -->
+
+          <div
+            class="star-rating"
+            [attr.aria-label]="testimonial.rating + ' out of 5 stars'"
+          >
+
+            @for (star of stars; track star) {
+
+              <span
+                aria-hidden="true"
+                [class.filled]="star <= testimonial.rating"
+              >
+                ★
+              </span>
+
+            }
+
+          </div>
+
+          <!-- CUSTOMER REVIEW -->
+
+          <p class="review-text">
+
+            {{ testimonial.review }}
+
+          </p>
+
+          <!-- CUSTOMER INFORMATION -->
+
+          <div class="customer-details">
+
+            <div class="customer-avatar">
+
+              @if (testimonial.image) {
+
+                <img
+                  [src]="testimonial.image"
+                  [alt]="testimonial.name"
+                  loading="lazy"
+                  (error)="hideImage(testimonial)"
+                >
+
+              } @else {
+
+                <span>
+                  {{ getInitials(testimonial.name) }}
+                </span>
+
+              }
+
+            </div>
+
+            <div class="customer-info">
+
+              <h4>{{ testimonial.name }}</h4>
+
+              @if (testimonial.company) {
+
+                <p>{{ testimonial.company }}</p>
+
+              }
+
+              <span class="category-label">
+                {{ testimonial.category }}
+              </span>
+
+            </div>
+
+          </div>
+
+        </article>
+
+      } @empty {
+
+        <div class="empty-state">
+
+          <span class="empty-icon" aria-hidden="true">
+            ☆
+          </span>
+
+          <h3>We Value Your Feedback</h3>
+
+          <p>
+            Be among the first customers to share your
+            experience with SLS Tyre Retreading Unit.
+          </p>
+
+        </div>
+
+      }
+
+    </div>
+
+    <!-- SHOW MORE / SHOW LESS -->
+
+    <div class="testimonial-actions">
+
+      @if (visibleCount < approvedTestimonials.length) {
+
+        <button
+          type="button"
+          class="view-button"
+          (click)="showMore()"
+        >
+          View More Reviews
+        </button>
+
+      } @else if (
+        visibleCount > 3 &&
+        approvedTestimonials.length > 3
+      ) {
+
+        <button
+          type="button"
+          class="view-button"
+          (click)="showLess()"
+        >
+          Show Less
+        </button>
+
+      }
+
+    </div>
+
+    <!-- FEEDBACK CALL TO ACTION -->
+
+    <div class="feedback-cta">
+
+      <h3>Have you used our services?</h3>
+
+      <p>
+        Your honest feedback helps us improve our services.
+      </p>
+
+      <a href="#customer-feedback" class="feedback-button">
+        Share Your Experience →
+      </a>
+
+    </div>
+
+  </div>
+
+</section>

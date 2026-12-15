@@ -23,7 +23,7 @@ export class Process {
       title: 'Buffing',
       description:
         'The worn tread surface is prepared for new tread application.',
-      image: 'images/02_01.jpeg',
+      image: 'images/02_f.jpeg',
       alt: 'Tyre buffing machine preparing the worn tread surface',
       imageAvailable: true
     },
@@ -32,27 +32,27 @@ export class Process {
       title: 'New Tread Application',
       description:
         'Suitable new tread material is applied to the prepared tyre casing.',
-      image: 'images/process/03-tread-application.webp',
+      image: 'images/03_Pr.jpeg',
       alt: 'Application of new tread material to a prepared tyre casing',
-      imageAvailable: false
+      imageAvailable: true
     },
     {
       number: '04',
       title: 'Curing',
       description:
         'The retreading material is bonded to the tyre casing through curing.',
-      image: 'images/process/04-curing.webp',
+      image: 'images/04_St.jpeg',
       alt: 'Tyre curing equipment used during the retreading process',
-      imageAvailable: false
+      imageAvailable: true
     },
     {
       number: '05',
       title: 'Final Inspection',
       description:
         'The completed retreaded tyre is checked before completion.',
-      image: 'images/process/05-final-inspection.webp',
+      image: 'images/05_fi.jpeg',
       alt: 'Technician performing final inspection of a retreaded tyre',
-      imageAvailable: false
+      imageAvailable: true
     }
   ];
 
