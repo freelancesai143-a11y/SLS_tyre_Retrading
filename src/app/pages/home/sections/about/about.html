@@ -1,0 +1,35 @@
+<section class="about-section" id="about">
+
+  <div class="container about-grid">
+
+    <div class="about-heading">
+
+      <div class="section-label">
+        <span></span>
+        {{ about.label }}
+      </div>
+
+      <h2>
+        {{ about.heading }}<br>
+        {{ about.subheading }}
+      </h2>
+
+    </div>
+
+    <div class="about-content">
+
+      @for (paragraph of about.description; track $index) {
+
+        <p>{{ paragraph }}</p>
+
+      }
+
+      <a href="#contact" class="section-link">
+        Speak to Our Team +
+      </a>
+
+    </div>
+
+  </div>
+
+</section>

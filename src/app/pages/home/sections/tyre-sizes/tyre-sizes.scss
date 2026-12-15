@@ -1,0 +1,198 @@
+.tyre-sizes-section {
+  background: #ffffff;
+  padding: 90px 0;
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #996000;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+
+  span {
+    width: 30px;
+    height: 3px;
+    background: var(--accent-color);
+  }
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 35px;
+
+  h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 800;
+    color: var(--primary-color);
+  }
+
+  p {
+    max-width: 380px;
+    color: var(--muted-color);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+}
+
+/* Tyre Panel */
+
+.tyre-panel {
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+/* Category Tabs */
+
+.category-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: #eef1f2;
+  padding: 12px;
+  gap: 10px;
+
+  button {
+    border: none;
+    background: transparent;
+    color: var(--primary-color);
+    padding: 16px;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 700;
+    transition: background 0.3s ease;
+
+    &:hover {
+      background: #dde3e8;
+    }
+
+    &.active {
+      background: var(--primary-color);
+      color: #ffffff;
+    }
+  }
+}
+
+/* Panel Content */
+
+.tyre-panel-content {
+  padding: 30px;
+
+  h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+    color: var(--primary-color);
+  }
+
+  p {
+    color: var(--muted-color);
+    line-height: 1.6;
+  }
+}
+
+/* Tyre Size Buttons */
+
+.size-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin: 25px 0;
+
+  button {
+    min-width: 110px;
+    padding: 15px 20px;
+    background: #ffffff;
+    color: var(--primary-color);
+    border: 1px solid #cccccc;
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: 700;
+    transition: all 0.3s ease;
+
+    &:hover,
+    &.selected {
+      background: var(--accent-color);
+      border-color: var(--accent-color);
+    }
+  }
+}
+
+/* Selected Tyre */
+
+.selection-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  background: var(--background-color);
+  border-left: 4px solid var(--accent-color);
+  border-radius: 6px;
+  padding: 25px;
+  margin-bottom: 25px;
+
+  span {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--muted-color);
+  }
+
+  h4 {
+    font-size: 22px;
+    color: var(--primary-color);
+    margin-top: 8px;
+  }
+}
+
+.quote-btn {
+  display: inline-block;
+  background: var(--accent-color);
+  color: var(--primary-color);
+  padding: 14px 22px;
+  border-radius: 5px;
+  font-weight: 700;
+}
+
+.custom-size {
+  display: inline-block;
+  color: var(--primary-color);
+  font-weight: 700;
+}
+
+.availability-note {
+  margin-top: 20px;
+  font-size: 13px;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+  .tyre-sizes-section {
+    padding: 50px 0;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .category-tabs {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .tyre-panel-content {
+    padding: 20px;
+  }
+
+  .selection-info {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

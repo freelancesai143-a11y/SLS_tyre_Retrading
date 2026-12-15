@@ -1,0 +1,68 @@
+<section class="services-section" id="services">
+
+  <div class="container">
+
+    <div class="section-label">
+      <span></span>
+      OUR SERVICES
+    </div>
+
+    <div class="section-heading">
+
+      <h2>Retreading Solutions</h2>
+
+      <p>
+        Explore our tyre retreading services for
+        passenger transport, agriculture and
+        commercial vehicles.
+      </p>
+
+    </div>
+
+    <div class="services-grid">
+
+      @for (service of services; track service.id) {
+
+        <article
+          class="service-card"
+          [class.featured]="service.featured"
+          [class.has-image]="service.imageAvailable">
+
+          @if (service.imageAvailable) {
+
+            <div class="service-image">
+
+              <img
+                [src]="service.image"
+                [alt]="service.alt"
+                loading="lazy">
+
+            </div>
+
+          }
+
+          <div class="service-content">
+
+            <span class="service-category">
+              {{ service.category }}
+            </span>
+
+            <h3>{{ service.title }}</h3>
+
+            <p>{{ service.description }}</p>
+
+            <a href="#contact" class="enquire-btn">
+              Enquire Now +
+            </a>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>

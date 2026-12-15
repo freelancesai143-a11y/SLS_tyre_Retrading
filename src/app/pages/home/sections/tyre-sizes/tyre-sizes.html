@@ -1,0 +1,115 @@
+<section class="tyre-sizes-section" id="sizes">
+
+  <div class="container">
+
+    <div class="section-label">
+      <span></span>
+      TYRE SIZES
+    </div>
+
+    <div class="section-heading">
+
+      <h2>Find Your Tyre Size</h2>
+
+      <p>
+        Select your vehicle category and tyre size
+        to enquire about retreading services.
+      </p>
+
+    </div>
+
+    <div class="tyre-panel">
+
+      <!-- Vehicle Categories -->
+
+      <div class="category-tabs">
+
+        @for (category of tyreCategories; track category.name) {
+
+          <button
+            type="button"
+            [class.active]="selectedCategory.name === category.name"
+            [attr.aria-pressed]="selectedCategory.name === category.name"
+            (click)="selectCategory(category)">
+
+            {{ category.name }}
+
+          </button>
+
+        }
+
+      </div>
+
+      <!-- Tyre Sizes -->
+
+      <div class="tyre-panel-content">
+
+        <h3>{{ selectedCategory.name }} Tyre Sizes</h3>
+
+        <p>Select a tyre size from the available examples.</p>
+
+        <div class="size-options">
+
+          @for (size of selectedCategory.sizes; track size) {
+
+            <button
+              type="button"
+              [class.selected]="selectedSize === size"
+              [attr.aria-pressed]="selectedSize === size"
+              (click)="selectSize(size)">
+
+              {{ size }}
+
+            </button>
+
+          }
+
+        </div>
+
+        <!-- Selected Tyre Information -->
+
+        @if (selectedSize) {
+
+          <div class="selection-info">
+
+            <div>
+
+              <span>SELECTED TYRE</span>
+
+              <h4>
+                {{ selectedCategory.name }} - {{ selectedSize }}
+              </h4>
+
+            </div>
+
+            <a href="#contact" class="quote-btn">
+              Request a Quote
+            </a>
+
+          </div>
+
+        }
+
+        <a
+          href="#contact"
+          class="custom-size"
+          (click)="customSize()">
+
+          My size isn't listed +
+
+        </a>
+
+        <p class="availability-note">
+
+          Contact our team to confirm tyre size
+          availability, casing suitability and current pricing.
+
+        </p>
+
+      </div>
+
+    </div>
+
+  </div>
+
+</section>

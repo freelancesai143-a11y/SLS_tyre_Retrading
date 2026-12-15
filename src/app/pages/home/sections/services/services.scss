@@ -1,0 +1,205 @@
+.services-section {
+  padding: 90px 0;
+  background: var(--background-color);
+}
+
+.section-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #996000;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+
+  span {
+    width: 30px;
+    height: 3px;
+    background: var(--accent-color);
+  }
+}
+
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 25px;
+  margin-bottom: 35px;
+
+  h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 800;
+    color: var(--primary-color);
+  }
+
+  p {
+    max-width: 370px;
+    font-size: 16px;
+    line-height: 1.7;
+    color: var(--muted-color);
+  }
+}
+
+/* Service Cards */
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.service-card {
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-top: 4px solid var(--accent-color);
+  border-radius: 10px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.1);
+  }
+}
+
+/* Service Images */
+
+.service-image {
+  width: 100%;
+  height: 230px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+}
+
+.service-card:hover img {
+  transform: scale(1.04);
+}
+
+.service-content {
+  padding: 28px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+
+  h3 {
+    font-size: 23px;
+    font-weight: 800;
+    margin-bottom: 15px;
+    color: var(--primary-color);
+  }
+
+  p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--muted-color);
+    margin-bottom: 25px;
+    flex-grow: 1;
+  }
+}
+
+.service-category {
+  color: #996000;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  font-weight: 700;
+  margin-bottom: 15px;
+}
+
+.enquire-btn {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--primary-color);
+  margin-top: auto;
+
+  &:hover {
+    color: #996000;
+  }
+}
+
+/* Main Priority: Bus Tyre Retreading */
+
+.service-card.featured {
+  grid-column: 1 / -1;
+  background: var(--primary-color);
+  color: #ffffff;
+
+  &.has-image {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .service-image {
+    height: 100%;
+    min-height: 320px;
+  }
+
+  .service-content {
+    padding: 40px;
+
+    h3 {
+      font-size: clamp(28px, 4vw, 44px);
+      color: #ffffff;
+    }
+
+    p {
+      font-size: 17px;
+      color: #d1d5db;
+      max-width: 650px;
+    }
+  }
+
+  .service-category {
+    color: var(--accent-color);
+  }
+
+  .enquire-btn {
+    background: var(--accent-color);
+    padding: 14px 24px;
+    border-radius: 5px;
+    color: var(--primary-color);
+  }
+}
+
+/* Mobile Responsiveness */
+
+@media (max-width: 768px) {
+  .services-section {
+    padding: 50px 0;
+  }
+
+  .section-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .services-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card.featured.has-image {
+    grid-template-columns: 1fr;
+  }
+
+  .service-card.featured .service-image {
+    height: 240px;
+    min-height: 0;
+  }
+
+  .service-card.featured .service-content,
+  .service-content {
+    padding: 24px;
+  }
+}

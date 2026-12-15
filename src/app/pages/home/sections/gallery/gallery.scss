@@ -1,0 +1,247 @@
+.gallery-section {
+  background: var(--background-color);
+  padding: 90px 0;
+}
+
+.gallery-heading {
+  text-align: center;
+  margin-bottom: 35px;
+
+  h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    font-weight: 800;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+  }
+
+  p {
+    color: var(--muted-color);
+    font-size: 16px;
+    line-height: 1.7;
+  }
+}
+
+.section-label {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  color: #996000;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  margin-bottom: 18px;
+
+  span {
+    width: 30px;
+    height: 3px;
+    background: var(--accent-color);
+  }
+}
+
+/* Category Filters */
+
+.gallery-filters {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 35px;
+
+  button {
+    padding: 12px 22px;
+    border: 1px solid #d1d5db;
+    border-radius: 6px;
+    background: #ffffff;
+    color: var(--primary-color);
+    font-weight: 700;
+    transition: all 0.3s ease;
+
+    &:hover {
+      border-color: var(--accent-color);
+    }
+
+    &.active {
+      background: var(--primary-color);
+      color: #ffffff;
+      border-color: var(--primary-color);
+    }
+  }
+}
+
+/* Gallery Cards */
+
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 25px;
+}
+
+.gallery-card {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid #dddddd;
+  border-radius: 10px;
+  overflow: hidden;
+  text-align: left;
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  }
+}
+
+.gallery-image {
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+  }
+}
+
+.gallery-card:hover img {
+  transform: scale(1.06);
+}
+
+/* Image Hover Overlay */
+
+.image-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(17, 28, 50, 0.65);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+
+  span {
+    background: var(--accent-color);
+    color: var(--primary-color);
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-weight: 700;
+  }
+}
+
+.gallery-card:hover .image-overlay,
+.gallery-card:focus-visible .image-overlay {
+  opacity: 1;
+}
+
+.gallery-content {
+  padding: 22px;
+
+  h3 {
+    color: var(--primary-color);
+    font-size: 19px;
+    margin-top: 10px;
+  }
+}
+
+.gallery-category {
+  color: #996000;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.empty-gallery {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted-color);
+  padding: 35px;
+}
+
+/* Full-screen Image Preview */
+
+.lightbox {
+  width: min(92vw, 1000px);
+  max-height: 92vh;
+  margin: auto;
+  padding: 15px;
+  border: none;
+  border-radius: 12px;
+  background: #ffffff;
+
+  &::backdrop {
+    background: rgba(0, 0, 0, 0.9);
+  }
+}
+
+.lightbox-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-bottom: 12px;
+
+  h3 {
+    color: var(--primary-color);
+    font-size: 18px;
+  }
+}
+
+.lightbox-image {
+  width: 100%;
+  max-height: 75vh;
+  object-fit: contain;
+  display: block;
+  border-radius: 6px;
+}
+
+.close-btn {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border: none;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: #ffffff;
+  font-size: 25px;
+}
+
+/* Tablet and Mobile */
+
+@media (max-width: 1024px) {
+  .gallery-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 600px) {
+  .gallery-section {
+    padding: 50px 0;
+  }
+
+  .gallery-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .gallery-filters {
+    gap: 8px;
+
+    button {
+      padding: 10px 16px;
+      font-size: 13px;
+    }
+  }
+
+  .gallery-image {
+    height: 240px;
+  }
+
+  .lightbox {
+    padding: 10px;
+  }
+}

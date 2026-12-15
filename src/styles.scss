@@ -1,0 +1,53 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  --primary-color: #111d27;
+  --secondary-color: #192935;
+  --accent-color: #f9ad25;
+  --background-color: #f6f7f5;
+  --white-color: #ffffff;
+  --text-color: #17212b;
+  --muted-color: #5d6872;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--background-color);
+  color: var(--text-color);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.container {
+  width: 90%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+:root {
+  --primary-color: #111c32;
+  --secondary-color: #192935;
+  --accent-color: #f79421;
+  --background-color: #f6f7f5;
+  --white-color: #ffffff;
+  --text-color: #17212b;
+  --muted-color: #5d6872;
+}

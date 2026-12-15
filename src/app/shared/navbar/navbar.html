@@ -1,0 +1,64 @@
+<!-- Top Contact Bar -->
+<div class="top-bar">
+  <div class="container top-bar-content">
+    <span>Sagar Road, Miryalaguda, Telangana</span>
+
+    <div class="contact-links">
+      <a href="tel:+919515183137">
+        Call: +91 95151 83137
+      </a>
+
+      <a href="https://wa.me/919515183137"
+         target="_blank" rel="noopener">
+        WhatsApp
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- Main Navbar -->
+<header class="navbar">
+  <div class="container navbar-content">
+
+   <a href="#home" class="brand">
+
+  <img
+    src="images/logo.jpeg"
+    alt="SLS Tyre Retreading Unit Logo"
+    class="brand-logo"
+    width="80"
+    height="80">
+
+  <div class="brand-info">
+    <h2>SLS Tyre Retreading Unit</h2>
+    <p>Miryalaguda, Telangana</p>
+  </div>
+
+</a>
+
+    <nav class="nav-links" [class.active]="menuOpen">
+      <a href="#home" (click)="closeMenu()">Home</a>
+      <a href="#about" (click)="closeMenu()">About</a>
+      <a href="#services" (click)="closeMenu()">Services</a>
+      <a href="#process" (click)="closeMenu()">Our Process</a>
+      <a href="#sizes" (click)="closeMenu()">Tyre Sizes</a>
+      <a href="#gallery" (click)="closeMenu()">Gallery</a>
+      <a href="#contact" (click)="closeMenu()">Contact</a>
+    </nav>
+
+    <a href="#contact" class="quote-btn">
+      Get a Quote
+    </a>
+
+    <button class="menu-btn"
+            type="button"
+            (click)="toggleMenu()"
+            aria-label="Toggle navigation"
+            [attr.aria-expanded]="menuOpen">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+  </div>
+</header>

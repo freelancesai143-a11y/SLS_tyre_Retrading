@@ -1,0 +1,76 @@
+<section class="process-section" id="process">
+
+  <div class="container">
+
+    <div class="process-heading">
+
+      <div class="section-label">
+        <span></span>
+        OUR PROCESS
+      </div>
+
+      <h2>The Tyre Retreading Process</h2>
+
+      <p>
+        From initial inspection to final inspection,
+        explore the five stages of tyre retreading.
+      </p>
+
+    </div>
+
+    <div class="process-grid">
+
+      @for (step of processSteps; track step.number) {
+
+        <article class="process-card">
+
+          @if (step.imageAvailable) {
+
+            <div class="process-image">
+
+              <img
+                [src]="step.image"
+                [alt]="step.alt"
+                loading="lazy">
+
+              <span class="image-step-number">
+                {{ step.number }}
+              </span>
+
+            </div>
+
+          }
+
+          <div class="process-content">
+
+            @if (!step.imageAvailable) {
+
+              <div class="step-number">
+                {{ step.number }}
+              </div>
+
+            }
+
+            <h3>{{ step.title }}</h3>
+
+            <p>{{ step.description }}</p>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+    <div class="process-cta">
+
+      <a href="#contact" class="process-btn">
+        Talk to Our Team
+      </a>
+
+    </div>
+
+  </div>
+
+</section>
