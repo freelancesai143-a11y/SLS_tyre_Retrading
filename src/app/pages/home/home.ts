@@ -22,9 +22,10 @@ import { Experience } from './sections/experience/experience';
 import { TyreShowcase } from './sections/tyre-showcase/tyre-showcase';
 import { Testimonials } from './sections/testimonials/testimonials';
 import { CustomerFeedback } from './sections/customer-feedback/customer-feedback';
+import { ProcessMultipleImg } from './sections/process-multiple-img/process-multiple-img';
 
 @Component({
-  imports: [ReactiveFormsModule,Hero,Benefits, About, Services, Process, Faq, Contact, Experience, TyreShowcase,Testimonials,CustomerFeedback ], 
+  imports: [ReactiveFormsModule,Hero,Benefits, About, Services, Process, Faq, Contact, Experience, TyreShowcase,Testimonials,CustomerFeedback, ProcessMultipleImg ], 
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',

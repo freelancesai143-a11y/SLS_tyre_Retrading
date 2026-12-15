@@ -1,0 +1,163 @@
+<section class="process-section" id="process">
+
+  <div class="container">
+
+    <!-- SECTION HEADING -->
+
+    <div class="section-heading">
+
+      <span class="eyebrow">
+        OUR WORKING PROCESS
+      </span>
+
+      <h2>Our Tyre Retreading Process</h2>
+
+      <p>
+        From initial inspection to final quality checks,
+        discover how our experienced technicians
+        carry out tyre retreading.
+      </p>
+
+    </div>
+
+    <!-- PROCESS STEPS -->
+
+    <div class="process-list">
+
+      @for (step of processSteps; track step.number) {
+
+        <article class="process-card">
+
+          <!-- STEP INFORMATION -->
+
+          <div class="process-content">
+
+            <div class="step-number">
+
+              {{ step.number }}
+
+            </div>
+
+            <div class="step-information">
+
+              <h3>{{ step.title }}</h3>
+
+              <p>{{ step.description }}</p>
+
+              <span class="photo-count">
+
+                {{ getAvailableImages(step).length }}
+                Photos
+
+              </span>
+
+            </div>
+
+          </div>
+
+          <!-- MULTIPLE PROCESS IMAGES -->
+
+          <div class="process-gallery">
+
+            @for (
+              image of getAvailableImages(step);
+              track image.src
+            ) {
+
+              <button
+                type="button"
+                class="process-image"
+                (click)="openImage(image, imagePreview)"
+                [attr.aria-label]="'View ' + image.alt"
+              >
+
+                <img
+                  [src]="image.src"
+                  [alt]="image.alt"
+                  loading="lazy"
+                  (error)="hideMissingImage(image)"
+                >
+
+                <span class="image-overlay">
+
+                  View Image
+
+                </span>
+
+              </button>
+
+            } @empty {
+
+              <div class="empty-images">
+
+                Process photographs will be updated soon.
+
+              </div>
+
+            }
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+    <!-- CONTACT CTA -->
+
+    <div class="process-cta">
+
+      <div>
+
+        <h3>Looking for Tyre Retreading Services?</h3>
+
+        <p>
+          Contact our team to discuss your tyre requirements.
+        </p>
+
+      </div>
+
+      <a href="#contact" class="enquiry-button">
+
+        Enquire Now →
+
+      </a>
+
+    </div>
+
+  </div>
+
+  <!-- FULL SIZE IMAGE PREVIEW -->
+
+  <dialog
+    #imagePreview
+    class="image-preview"
+    aria-label="Process image preview"
+    (click)="closeOnBackdrop($event, imagePreview)"
+    (close)="selectedImage = null"
+  >
+
+    <button
+      type="button"
+      class="close-button"
+      aria-label="Close image preview"
+      (click)="closeImage(imagePreview)"
+    >
+      ×
+    </button>
+
+    @if (selectedImage) {
+
+      <img
+        [src]="selectedImage.src"
+        [alt]="selectedImage.alt"
+      >
+
+      <p>{{ selectedImage.alt }}</p>
+
+    }
+
+  </dialog>
+
+</section>
