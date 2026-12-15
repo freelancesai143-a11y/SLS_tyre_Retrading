@@ -1,1 +1,263 @@
-<p>contact works!</p>
+<section class="contact-section" id="contact">
+
+  <div class="container contact-grid">
+
+    <!-- Business Information -->
+
+    <div class="contact-info">
+
+      <div class="section-label">
+        <span></span>
+        GET IN TOUCH
+      </div>
+
+      <h2>
+        Ready to Get<br>
+        Rolling Again?
+      </h2>
+
+      <p class="contact-description">
+        Contact SLS Tyre Retreading Unit for
+        tyre retreading requirements, available
+        sizes and current quotations.
+      </p>
+
+      <!-- Phone -->
+
+      <div class="contact-item">
+
+        <span class="contact-icon">☎</span>
+
+        <div>
+
+          <h3>Phone Number</h3>
+
+          <a href="tel:+919515183137">
+            +91 95151 83137
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- WhatsApp -->
+
+      <div class="contact-item">
+
+        <span class="contact-icon">✉</span>
+
+        <div>
+
+          <h3>WhatsApp Enquiries</h3>
+
+          <a
+            href="https://wa.me/919515183137"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            Chat with Our Team
+
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- Address -->
+
+      <div class="contact-item">
+
+        <span class="contact-icon">⌖</span>
+
+        <div>
+
+          <h3>Visit Our Unit</h3>
+
+          <address>
+
+            D.R. No. 19-1033/A, Sagar Road,<br>
+            Miryalaguda, Nalgonda District,<br>
+            Telangana - 508207, India.
+
+          </address>
+
+          <a
+            class="map-link"
+            href="https://www.google.com/maps/search/?api=1&query=SLS+Tyre+Retreading+Unit+Sagar+Road+Miryalaguda"
+            target="_blank"
+            rel="noopener noreferrer">
+
+            Get Directions
+
+          </a>
+
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- Enquiry Form -->
+
+    <div class="form-container">
+
+      <h3>Request a Quote</h3>
+
+      <p class="form-description">
+        Share your tyre requirements with our team.
+      </p>
+
+      <form
+        [formGroup]="quoteForm"
+        (ngSubmit)="sendWhatsApp()">
+
+        <!-- Customer Name -->
+
+        <div class="form-group">
+
+          <label for="name">Your Name *</label>
+
+          <input
+            id="name"
+            type="text"
+            autocomplete="name"
+            formControlName="name"
+            placeholder="Enter your name">
+
+          @if (quoteForm.controls.name.touched &&
+               quoteForm.controls.name.invalid) {
+
+            <small class="error">
+              Please enter your name.
+            </small>
+
+          }
+
+        </div>
+
+        <!-- Tyre Category -->
+
+        <div class="form-group">
+
+          <label for="category">Tyre Category *</label>
+
+          <select
+            id="category"
+            formControlName="category">
+
+            <option value="">Select tyre category</option>
+
+            @for (category of tyreCategories;
+                  track category.value) {
+
+              <option [value]="category.value">
+                {{ category.label }}
+              </option>
+
+            }
+
+          </select>
+
+          @if (quoteForm.controls.category.touched &&
+               quoteForm.controls.category.invalid) {
+
+            <small class="error">
+              Please select a tyre category.
+            </small>
+
+          }
+
+        </div>
+
+        <div class="form-row">
+
+          <!-- Tyre Size -->
+
+          <div class="form-group">
+
+            <label for="tyreSize">Tyre Size</label>
+
+            <input
+              id="tyreSize"
+              type="text"
+              formControlName="tyreSize"
+              placeholder="Example: 10.00-20">
+
+          </div>
+
+          <!-- Quantity -->
+
+          <div class="form-group">
+
+            <label for="quantity">Quantity *</label>
+
+            <input
+              id="quantity"
+              type="number"
+              min="1"
+              step="1"
+              formControlName="quantity">
+
+            @if (quoteForm.controls.quantity.touched &&
+                 quoteForm.controls.quantity.invalid) {
+
+              <small class="error">
+                Enter a valid whole number.
+              </small>
+
+            }
+
+          </div>
+
+        </div>
+
+        <!-- Additional Details -->
+
+        <div class="form-group">
+
+          <label for="message">
+            Additional Requirements
+          </label>
+
+          <textarea
+            id="message"
+            rows="4"
+            formControlName="message"
+            placeholder="Tell us about your tyre requirements...">
+          </textarea>
+
+        </div>
+
+        <!-- Form Buttons -->
+
+        <div class="form-buttons">
+
+          <button type="submit" class="submit-btn">
+            Continue on WhatsApp
+          </button>
+
+          <button
+            type="button"
+            class="reset-btn"
+            (click)="resetForm()">
+
+            Reset
+
+          </button>
+
+        </div>
+
+        <p class="form-note">
+
+          WhatsApp will open with your quotation
+          request ready for you to review and send.
+
+        </p>
+
+      </form>
+
+    </div>
+
+  </div>
+
+</section>

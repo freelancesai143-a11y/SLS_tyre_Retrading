@@ -1,4 +1,6 @@
-import { Component } from '@angular/core';
+import { Component,inject  } from '@angular/core';
+import { EnquiryService } from
+  '../../../../core/services/enquiry.service';
 
 @Component({
   imports: [],
@@ -56,5 +58,29 @@ export class Services {
       featured: false
     }
   ];
+
+  private enquiryService = inject(EnquiryService);
+
+enquire(serviceId: string): void {
+
+  const categories: Record<string, string> = {
+    bus: 'Bus',
+    truck: 'Truck',
+    tractor: 'Tractor',
+    commercial: 'Commercial',
+    mining: 'Mining',
+    'heavy-duty': 'Heavy Duty',
+    otr: 'OTR'
+  };
+
+  if (categories[serviceId]) {
+
+    this.enquiryService.selectTyre(
+      categories[serviceId]
+    );
+
+  }
+
+}
 
 }

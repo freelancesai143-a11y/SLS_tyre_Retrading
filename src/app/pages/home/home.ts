@@ -17,9 +17,10 @@ import { EnquiryService } from '../../core/services/enquiry.service';
 import { effect, untracked } from '@angular/core';
 import { Gallery } from './sections/gallery/gallery';
 import { Faq } from './sections/faq/faq';
+import { Contact } from './sections/contact/contact';
 
 @Component({
-  imports: [ReactiveFormsModule,Hero,Benefits, About, Services, Process, TyreSizes, Gallery, Faq], 
+  imports: [ReactiveFormsModule,Hero,Benefits, About, Services, Process, TyreSizes, Gallery, Faq, Contact], 
   selector: 'app-home',
   styleUrl: './home.scss',
   templateUrl: './home.html',

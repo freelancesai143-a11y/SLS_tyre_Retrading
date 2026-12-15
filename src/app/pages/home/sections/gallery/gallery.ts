@@ -44,8 +44,9 @@ export class Gallery {
       category: 'Agricultural Tyres',
       folder: 'agriculture',
       images: [
-        'agriculture-01.webp',
-        'agriculture-02.webp'
+        'agi_1.jpeg',
+        'agi_2.jpeg',
+        'agi_3.jpeg'
       ]
     },
     {

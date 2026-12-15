@@ -51,9 +51,14 @@
 
             <p>{{ service.description }}</p>
 
-            <a href="#contact" class="enquire-btn">
-              Enquire Now +
-            </a>
+          <a
+  href="#contact"
+  class="enquire-btn"
+  (click)="enquire(service.id)">
+
+  Enquire Now +
+
+</a>
 
           </div>
 
