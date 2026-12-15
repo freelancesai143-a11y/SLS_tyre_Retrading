@@ -32,7 +32,7 @@ export class Process {
       title: 'New Tread Application',
       description:
         'Suitable new tread material is applied to the prepared tyre casing.',
-      image: 'images/03_Pr.jpeg',
+      image: 'images/03_client.jpeg',
       alt: 'Application of new tread material to a prepared tyre casing',
       imageAvailable: true
     },
@@ -41,7 +41,7 @@ export class Process {
       title: 'Curing',
       description:
         'The retreading material is bonded to the tyre casing through curing.',
-      image: 'images/04_St.jpeg',
+      image: 'images/04_clinet.jpeg',
       alt: 'Tyre curing equipment used during the retreading process',
       imageAvailable: true
     },

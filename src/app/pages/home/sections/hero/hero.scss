@@ -1,82 +1,269 @@
-.hero-section {
-  background: linear-gradient(
-    100deg,
-    #0b1622,
-    #192935
-  );
-
-  color: #ffffff;
-  min-height: 580px;
-  display: flex;
-  align-items: center;
-  position: relative;
-}
-
-.hero-content {
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  align-items: center;
-  gap: 45px;
-  padding: 80px 0;
-}
-
-.hero-text {
+:host {
+  display: block;
+  width: 100%;
+  max-width: 100%;
   min-width: 0;
+  height: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
 
-  h1 {
-    font-size: clamp(40px, 5.5vw, 85px);
-    font-weight: 900;
-    line-height: 1.05;
-    letter-spacing: -3px;
-    margin-bottom: 25px;
+// MAIN SECTION
+
+#home.sls-hero {
+  display: block;
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  overflow: hidden;
+  scroll-margin-top: 80px;
+}
+
+.sls-hero-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+// DESKTOP: HIDE EXTRA CONTENT
+// Content remains accessible to screen readers.
+
+.sls-hero-copy {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+// ORIGINAL BANNER IMAGE
+
+.sls-hero-image-frame {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+}
+
+.sls-hero-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+}
+
+// DESKTOP CONTACT BUTTONS
+
+.sls-hero-actions {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sls-call-button,
+.sls-whatsapp-button {
+  position: absolute;
+  display: block;
+  box-sizing: border-box;
+  border-radius: 30px;
+  cursor: pointer;
+  pointer-events: auto;
+  text-decoration: none;
+
+  span {
+    display: none;
+  }
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  &:focus-visible {
+    outline: 3px solid white;
+    outline-offset: 3px;
+  }
+}
+
+.sls-call-button {
+  left: 3.5%;
+  top: 84%;
+  width: 18.3%;
+  height: 14%;
+}
+
+.sls-whatsapp-button {
+  left: 23.4%;
+  top: 84%;
+  width: 15%;
+  height: 14%;
+}
+
+// MOBILE AND SMALL TABLET
+
+@media screen and (max-width: 768px) {
+
+  .sls-hero-wrapper {
+    background: #111c32;
+  }
+
+  // SHOW MOBILE HEADINGS
+
+  .sls-hero-copy {
+    position: static;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    margin: 0;
+    padding: 28px 20px 25px;
+    overflow: visible;
+    clip-path: none;
+    text-align: left;
+  }
+
+  .sls-brand-name {
+    display: block;
+    color: #f79421;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+  }
+
+  .sls-hero-copy h1 {
+    color: #ffffff;
+    font-size: clamp(28px, 7vw, 42px);
+    font-weight: 800;
+    line-height: 1.2;
+    margin: 0 0 15px;
 
     span {
-      color: var(--accent-color);
+      color: #f79421;
     }
   }
 
-  p {
-    font-size: 18px;
-    line-height: 1.8;
-    color: #d5dde3;
-    max-width: 520px;
-    margin-bottom: 30px;
+  .sls-hero-copy p {
+    color: #cbd5e1;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
   }
-}
 
-/* Right Side Image */
+  // MOBILE VEHICLE IMAGE
 
-.hero-image {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-width: 0;
-
-
-  img {
-    display: block;
+  .sls-hero-image-frame {
     width: 100%;
-    max-height: 450px;
-    object-fit: contain;
-    border-radius: 20px;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
   }
+
+  .sls-hero-image {
+    width: 100%;
+    height: 100%;
+    max-width: 100%;
+    object-fit: cover;
+
+    // Focus on the vehicle and tyre side
+    // of the original banner.
+
+    object-position: 82% center;
+  }
+
+  // MOBILE CONTACT BUTTONS
+
+  .sls-hero-actions {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    box-sizing: border-box;
+    width: 100%;
+    gap: 10px;
+    padding: 15px;
+    background: #111c32;
+    pointer-events: auto;
+  }
+
+  .sls-call-button,
+  .sls-whatsapp-button {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 46px;
+
+    padding: 12px 8px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: center;
+
+    span {
+      display: inline;
+    }
+  }
+
+  .sls-call-button {
+    background: #f79421;
+    color: #111c32;
+
+    &:hover {
+      background: #ffad4d;
+    }
+  }
+
+  .sls-whatsapp-button {
+    background: #128c3e;
+    color: white;
+
+    &:hover {
+      background: #0d7331;
+    }
+  }
+
 }
 
-@media (max-width: 768px) {
+// SMALL MOBILE DEVICES
 
-  .hero-content {
-    grid-template-columns: 1fr;
-    gap: 30px;
-    padding: 50px 0;
+@media screen and (max-width: 360px) {
+
+  .sls-hero-copy {
+    padding: 22px 15px;
   }
 
-  .hero-text h1 {
-    font-size: clamp(38px, 8vw, 60px);
-    letter-spacing: -2px;
+  .sls-hero-actions {
+    padding: 10px;
+    gap: 8px;
   }
 
-  .hero-image img {
-    max-height: 320px;
+  .sls-call-button,
+  .sls-whatsapp-button {
+    font-size: 12px;
+    padding: 10px 5px;
   }
 
 }
+

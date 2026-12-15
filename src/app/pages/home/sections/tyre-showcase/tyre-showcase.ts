@@ -6,6 +6,7 @@ interface GalleryImage {
   title: string;
   category: string;
   src: string;
+  originalSrc: string;
   alt: string;
   imageAvailable: boolean;
 }
@@ -15,6 +16,12 @@ interface TyreCategory {
   label: string;
   galleryCategory: string;
   sizes: string[];
+}
+
+interface GalleryGroup {
+  category: string;
+  folder: string;
+  images: string[];
 }
 
 @Component({
@@ -28,9 +35,12 @@ export class TyreShowcase {
 
   private enquiryService = inject(EnquiryService);
 
+  // =========================
   // TYRE SIZES
+  // =========================
 
   tyreCategories: TyreCategory[] = [
+
     {
       name: 'Bus',
       label: 'Bus Tyres',
@@ -40,6 +50,21 @@ export class TyreShowcase {
         '295/90R20'
       ]
     },
+
+    {
+      name: 'Mini Bus',
+      label: 'Mini Bus Tyres',
+      galleryCategory: 'Mini Bus Tyres',
+      sizes: [
+        '7-00-15',
+        '7-00-16',
+        '7-50-16',
+        '8-25-16',
+        '8-25-20',
+        '9-00-20'
+      ]
+    },
+
     {
       name: 'JCB',
       label: 'JCB Tyres',
@@ -52,6 +77,7 @@ export class TyreShowcase {
         '16.00.28'
       ]
     },
+
     {
       name: 'JCB Violin Tyres',
       label: 'JCB Violin Tyres',
@@ -60,6 +86,7 @@ export class TyreShowcase {
         '16.9.28'
       ]
     },
+
     {
       name: 'OTR  Tyres',
       label: 'OTR Tyres',
@@ -68,6 +95,7 @@ export class TyreShowcase {
         '16.9.28'
       ]
     },
+
     {
       name: 'Mining Tyres',
       label: 'Mining Tyres',
@@ -77,6 +105,7 @@ export class TyreShowcase {
         '12.00.20'
       ]
     },
+
     {
       name: 'Truck',
       label: 'Truck Tyres',
@@ -85,26 +114,34 @@ export class TyreShowcase {
         '10.00-20'
       ]
     },
+
     {
       name: 'Agriculture',
       label: 'Agricultural Tyres',
       galleryCategory: 'Agricultural Tyres',
       sizes: [
+        '6-00-16',
+        '12-4-28',
         '13.6-28',
         '14.9-28'
       ]
     },
+
     {
       name: 'Heavy Duty',
       label: 'Heavy Duty Tyres',
       galleryCategory: 'Heavy Duty Tyres',
       sizes: []
     }
+
   ];
 
+  // =========================
   // GALLERY IMAGES
+  // =========================
 
-  galleryGroups = [
+  galleryGroups: GalleryGroup[] = [
+
     {
       category: 'Bus Tyres',
       folder: 'bus',
@@ -115,6 +152,15 @@ export class TyreShowcase {
         'bus4.jpeg'
       ]
     },
+
+    // {
+    //   category: 'Mini Bus Tyres',
+    //   folder: 'mini-bus',
+    //   images: [
+    //     // Add original Mini Bus image filenames
+    //   ]
+    // },
+
     {
       category: 'JCB Tyres',
       folder: 'jcb',
@@ -126,6 +172,7 @@ export class TyreShowcase {
         'jcb5.jpeg'
       ]
     },
+
     {
       category: 'Agricultural Tyres',
       folder: 'agriculture',
@@ -135,6 +182,7 @@ export class TyreShowcase {
         'agi_3.jpeg'
       ]
     },
+
     {
       category: 'Mining Tyres',
       folder: 'mining',
@@ -145,6 +193,7 @@ export class TyreShowcase {
         'min4.jpeg'
       ]
     },
+
     {
       category: 'Heavy Duty Tyres',
       folder: 'heavy-duty',
@@ -154,6 +203,7 @@ export class TyreShowcase {
         'hd_3.jpeg'
       ]
     },
+
     {
       category: 'OTR Tyres',
       folder: 'otr',
@@ -161,18 +211,39 @@ export class TyreShowcase {
         'otr.jpeg'
       ]
     }
+    // {
+    //   category: 'Truck Tyres',
+    //   folder: 'truck',
+    //   images: [
+    //     // Add original Truck image filenames
+    //   ]
+    // }
+
   ];
 
+  // =========================
   // WHY CHOOSE SLS
+  // =========================
 
   benefits = [
+
     'High-quality retreading process',
+
     'Workers with 20+ years of experience',
+
     'Experienced and skilled technicians',
+
     'Quality retreading materials',
+
     'Affordable and competitive pricing',
+
     'On-time service'
+
   ];
+
+  // =========================
+  // DEFAULT VALUES
+  // =========================
 
   selectedCategory = this.tyreCategories[0];
 
@@ -182,60 +253,140 @@ export class TyreShowcase {
 
   selectedImage: GalleryImage | null = null;
 
+  // =========================
+  // GALLERY CATEGORIES
+  // =========================
+
   galleryCategories = [
+
     'All',
-    ...this.galleryGroups.map(group => group.category)
+
+    ...this.galleryGroups.map(
+      group => group.category
+    )
+
   ];
+
+  // =========================
+  // GENERATE GALLERY IMAGES
+  // =========================
 
   galleryImages: GalleryImage[] =
     this.galleryGroups.flatMap(group =>
-      group.images.map((image, index) => ({
-        id: `${group.folder}-${index + 1}`,
-        title: group.category,
-        category: group.category,
-        src: `images/gallery/${group.folder}/${image}`,
-        alt: `${group.category} photograph ${index + 1}`,
-        imageAvailable: true
-      }))
+
+      group.images.map((image, index) => {
+
+        const originalSrc =
+          `images/gallery/${group.folder}/${image}`;
+
+        // Automatically use optimized WebP image.
+
+        const optimizedSrc = originalSrc.replace(
+          /\.(jpeg|jpg|png)$/i,
+          '.webp'
+        );
+
+        return {
+
+          id: `${group.folder}-${index + 1}`,
+
+          title: group.category,
+
+          category: group.category,
+
+          src: optimizedSrc,
+
+          originalSrc: originalSrc,
+
+          alt: `${group.category} photograph ${index + 1}`,
+
+          imageAvailable: true
+
+        };
+
+      })
+
     );
+
+  // =========================
+  // DISPLAY ONE IMAGE
+  // PER VEHICLE CATEGORY
+  // =========================
 
   get filteredImages(): GalleryImage[] {
 
-    return this.galleryImages.filter(image =>
-      image.imageAvailable &&
-      (
-        this.selectedGalleryCategory === 'All' ||
-        image.category === this.selectedGalleryCategory
-      )
+    const displayedCategories = new Set<string>();
+
+    return this.galleryImages.filter(image => {
+
+      // Ignore unavailable images.
+
+      if (!image.imageAvailable) {
+        return false;
+      }
+
+      // Filter selected category.
+
+      if (
+        this.selectedGalleryCategory !== 'All' &&
+        image.category !== this.selectedGalleryCategory
+      ) {
+        return false;
+      }
+
+      // Display only one available image per category.
+
+      if (displayedCategories.has(image.category)) {
+        return false;
+      }
+
+      displayedCategories.add(image.category);
+
+      return true;
+
+    });
+
+  }
+
+  // =========================
+  // SELECT TYRE CATEGORY
+  // =========================
+
+  selectCategory(
+    category: TyreCategory,
+    size: string = ''
+  ): void {
+
+    this.selectedCategory = category;
+
+    this.selectedGalleryCategory =
+      category.galleryCategory;
+
+    this.selectedSize = size;
+
+    this.enquiryService.selectTyre(
+      category.name,
+      size
     );
 
   }
 
-  // SELECT CATEGORY
-
-  selectCategory(category: TyreCategory): void {
-
-    this.selectedCategory = category;
-    this.selectedGalleryCategory = category.galleryCategory;
-    this.selectedSize = '';
-
-    this.enquiryService.selectTyre(category.name);
-
-  }
-
+  // =========================
   // ENQUIRY
+  // =========================
 
-  enquire(category: TyreCategory, size: string = ''): void {
+  enquire(
+    category: TyreCategory,
+    size: string = ''
+  ): void {
 
-    this.selectCategory(category);
-
-    this.selectedSize = size;
-
-    this.enquiryService.selectTyre(category.name, size);
+    this.selectCategory(category, size);
 
   }
 
+  // =========================
   // FILTER GALLERY
+  // =========================
 
   filterImages(category: string): void {
 
@@ -243,15 +394,32 @@ export class TyreShowcase {
 
   }
 
-  // HANDLE MISSING IMAGE
+  // =========================
+  // HANDLE MISSING IMAGES
+  // =========================
 
   hideMissingImage(image: GalleryImage): void {
+
+    // If WebP fails, try the original JPEG.
+
+    if (image.src !== image.originalSrc) {
+
+      image.src = image.originalSrc;
+
+      return;
+
+    }
+
+    // If both formats fail, try the next
+    // available photograph in the category.
 
     image.imageAvailable = false;
 
   }
 
-  // IMAGE PREVIEW
+  // =========================
+  // OPEN IMAGE PREVIEW
+  // =========================
 
   openImage(
     image: GalleryImage,
@@ -264,11 +432,19 @@ export class TyreShowcase {
 
   }
 
+  // =========================
+  // CLOSE IMAGE PREVIEW
+  // =========================
+
   closeImage(dialog: HTMLDialogElement): void {
 
     dialog.close();
 
   }
+
+  // =========================
+  // CLOSE ON BACKDROP CLICK
+  // =========================
 
   closeOnBackdrop(
     event: MouseEvent,
@@ -276,7 +452,9 @@ export class TyreShowcase {
   ): void {
 
     if (event.target === dialog) {
+
       dialog.close();
+
     }
 
   }

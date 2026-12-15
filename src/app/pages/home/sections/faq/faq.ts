@@ -52,10 +52,10 @@ export class Faq {
         'D.R. No. 19-1033/A, Sagar Road, Miryalaguda, Nalgonda District, Telangana - 508207.'
     },
     {
-      question: 'How can I request a quotation?',
-      answer:
-        'You can contact us directly by phone, WhatsApp or by completing the quotation form on our website.'
-    }
+  question: 'How can I request a quotation?',
+  answer:
+    'You can contact us directly by calling or sending a WhatsApp message to +91 95151 83137, or by completing the quotation form on our website.'
+}
   ];
 
   // toggleFaq(index: number): void {

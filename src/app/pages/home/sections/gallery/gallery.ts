@@ -18,7 +18,7 @@ interface GalleryImage {
 })
 export class Gallery {
 
-  selectedCategory = 'All';
+  selectedCategory = 'Bus Tyres';
 
   selectedImage: GalleryImage | null = null;
 
@@ -28,9 +28,9 @@ export class Gallery {
       folder: 'bus',
       images: [
         'bus.jpeg',
-        'bus2.jpeg',
-        'bus3.jpeg',
-        'bus4.jpeg',
+        // 'bus2.jpeg',
+        // 'bus3.jpeg',
+        // 'bus4.jpeg',
       ]
     },
     {
@@ -38,10 +38,10 @@ export class Gallery {
       folder: 'jcb',
       images: [
         'jcb.jpeg',
-        'jcb2.jpeg',
-        'jcb3.jpeg',
-        'jcb4.jpeg',
-        'jcb5.jpeg',
+        // 'jcb2.jpeg',
+        // 'jcb3.jpeg',
+        // 'jcb4.jpeg',
+        // 'jcb5.jpeg',
         
       ]
     },
@@ -50,8 +50,8 @@ export class Gallery {
       folder: 'agriculture',
       images: [
         'agi_1.jpeg',
-        'agi_2.jpeg',
-        'agi_3.jpeg'
+        // 'agi_2.jpeg',
+        // 'agi_3.jpeg'
       ]
     },
     {
@@ -59,9 +59,9 @@ export class Gallery {
       folder: 'mining',
       images: [
         'min.jpeg',
-        'min2.jpeg',
-        'min3.jpeg',
-        'min4.jpeg'
+        // 'min2.jpeg',
+        // 'min3.jpeg',
+        // 'min4.jpeg'
       ]
     },
     {
@@ -69,8 +69,8 @@ export class Gallery {
       folder: 'heavy-duty',
       images: [
         'hd_1.jpeg',
-        'hd_2.jpeg',
-        'hd_3.jpeg'
+        // 'hd_2.jpeg',
+        // 'hd_3.jpeg'
       ]
     },
     {
@@ -101,18 +101,48 @@ export class Gallery {
 
   get filteredImages(): GalleryImage[] {
 
-    return this.galleryImages.filter(image =>
+  const displayedCategories = new Set<string>();
 
-      image.imageAvailable &&
+  return this.galleryImages.filter(image => {
 
-      (
-        this.selectedCategory === 'All' ||
-        image.category === this.selectedCategory
-      )
+    if (!image.imageAvailable) {
+      return false;
+    }
 
-    );
+    if (
+      this.selectedGalleryCategory !== 'All' &&
+      image.category !== this.selectedGalleryCategory
+    ) {
+      return false;
+    }
 
-  }
+    if (displayedCategories.has(image.category)) {
+      return false;
+    }
+
+    displayedCategories.add(image.category);
+
+    return true;
+
+  });
+
+}
+
+
+  // get filteredImages(): GalleryImage[] {
+
+  //   return this.galleryImages.filter(image =>
+
+  //     image.imageAvailable &&
+
+  //     (
+  //       this.selectedCategory === 'All' ||
+  //       image.category === this.selectedCategory
+  //     )
+
+  //   );
+
+  // }
 
   filterImages(category: string): void {
 
@@ -120,11 +150,11 @@ export class Gallery {
 
   }
 
-  hideMissingImage(image: GalleryImage): void {
+  // hideMissingImage(image: GalleryImage): void {
 
-    image.imageAvailable = false;
+  //   image.imageAvailable = false;
 
-  }
+  // }
 
   openImage(
     image: GalleryImage,
@@ -153,5 +183,26 @@ export class Gallery {
     }
 
   }
+selectedGalleryCategory = 'All';
 
+hideMissingImage(image: GalleryImage): void {
+
+  // If WebP is missing, try the original JPEG image.
+
+  if (/\.webp$/i.test(image.src)) {
+
+    image.src = image.src.replace(
+      /\.webp$/i,
+      '.jpeg'
+    );
+
+    return;
+
+  }
+
+  // Hide only when both image formats fail.
+
+  image.imageAvailable = false;
+
+}
 }

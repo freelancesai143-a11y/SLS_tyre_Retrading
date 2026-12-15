@@ -2,23 +2,20 @@
 
   <div class="container">
 
-    <div class="gallery-heading">
+    <!-- SECTION HEADING -->
 
-      <div class="section-label">
-        <span></span>
-        OUR GALLERY
-      </div>
+    <div class="section-heading">
 
-      <h2>A Closer Look at Our Tyres</h2>
+      <h2>Our Retreading Gallery</h2>
 
       <p>
-        Explore our tyre retreading work,
-        tread patterns and workshop photographs.
+        Explore our tyre retreading work across different
+        vehicle categories.
       </p>
 
     </div>
 
-    <!-- Category Filters -->
+    <!-- CATEGORY FILTERS -->
 
     <div class="gallery-filters">
 
@@ -26,19 +23,19 @@
 
         <button
           type="button"
+          class="filter-button"
           [class.active]="selectedCategory === category"
           [attr.aria-pressed]="selectedCategory === category"
-          (click)="filterImages(category)">
-
+          (click)="filterImages(category)"
+        >
           {{ category }}
-
         </button>
 
       }
 
     </div>
 
-    <!-- Image Gallery -->
+    <!-- GALLERY IMAGES -->
 
     <div class="gallery-grid">
 
@@ -47,31 +44,27 @@
         <button
           type="button"
           class="gallery-card"
-          (click)="openImage(image, lightbox)">
+          [attr.aria-label]="'View ' + image.title"
+          (click)="openImage(image, lightbox)"
+        >
 
           <div class="gallery-image">
 
-            <<img
-  [src]="image.src"
-  [alt]="image.alt"
-  loading="lazy"
-  (error)="hideMissingImage(image)">
-
-            <div class="image-overlay">
-
-              <span>View Image +</span>
-
-            </div>
+            <img
+              [src]="image.src"
+              [alt]="image.alt"
+              loading="lazy"
+              decoding="async"
+              (error)="hideMissingImage(image)"
+            >
 
           </div>
 
-          <div class="gallery-content">
-
-            <span class="gallery-category">
-              {{ image.category }}
-            </span>
+          <div class="gallery-info">
 
             <h3>{{ image.title }}</h3>
+
+            <span>View Image →</span>
 
           </div>
 
@@ -79,9 +72,9 @@
 
       } @empty {
 
-        <p class="empty-gallery">
-          Photographs for this category will be added soon.
-        </p>
+        <div class="empty-gallery">
+          Photographs will be updated soon.
+        </div>
 
       }
 
@@ -89,42 +82,36 @@
 
   </div>
 
-</section>
+  <!-- IMAGE PREVIEW -->
 
-<!-- Full-screen Image Preview -->
-
-<dialog
-  #lightbox
-  class="lightbox"
-  aria-labelledby="image-title"
-  (close)="selectedImage = null"
-  (click)="closeOnBackdrop($event, lightbox)">
-
-  <div class="lightbox-header">
-
-    <h3 id="image-title">
-      {{ selectedImage?.title }}
-    </h3>
+  <dialog
+    #lightbox
+    class="gallery-lightbox"
+    aria-label="Gallery image preview"
+    (click)="closeOnBackdrop($event, lightbox)"
+    (close)="selectedImage = null"
+  >
 
     <button
       type="button"
-      class="close-btn"
+      class="close-button"
       aria-label="Close image preview"
-      (click)="closeImage(lightbox)">
-
-      &times;
-
+      (click)="closeImage(lightbox)"
+    >
+      ×
     </button>
 
-  </div>
+    @if (selectedImage) {
 
-  @if (selectedImage) {
+      <img
+        [src]="selectedImage.src"
+        [alt]="selectedImage.alt"
+      >
 
-    <img
-      class="lightbox-image"
-      [src]="selectedImage.src"
-      [alt]="selectedImage.alt">
+      <h3>{{ selectedImage.title }}</h3>
 
-  }
+    }
 
-</dialog>
+  </dialog>
+
+</section>

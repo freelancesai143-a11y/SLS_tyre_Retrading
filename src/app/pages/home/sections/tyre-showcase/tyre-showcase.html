@@ -2,8 +2,13 @@
 
   <div class="container">
 
+    <!-- SECTION HEADING -->
+
     <div class="section-heading">
-      <span class="eyebrow">OUR PRODUCTS & EXPERTISE</span>
+
+      <span class="eyebrow">
+        OUR PRODUCTS & EXPERTISE
+      </span>
 
       <h2>Tyre Sizes & Retreading Solutions</h2>
 
@@ -11,11 +16,14 @@
         Explore our tyre sizes, retreading services
         and original workmanship.
       </p>
+
     </div>
 
     <div class="showcase-grid">
 
+      <!-- ========================= -->
       <!-- TYRE SIZES & COST -->
+      <!-- ========================= -->
 
       <div class="showcase-panel sizes-panel">
 
@@ -30,16 +38,21 @@
           <table class="tyre-table">
 
             <thead>
+
               <tr>
-                <th>Category</th>
-                <th>Available Sizes</th>
-                <th>Price</th>
+                <th scope="col">Category</th>
+                <th scope="col">Available Sizes</th>
+                <th scope="col">Price</th>
               </tr>
+
             </thead>
 
             <tbody>
 
-              @for (category of tyreCategories; track category.name) {
+              @for (
+                category of tyreCategories;
+                track category.name
+              ) {
 
                 <tr
                   [class.active-row]="
@@ -47,21 +60,33 @@
                   "
                 >
 
+                  <!-- VEHICLE CATEGORY -->
+
                   <td>
+
                     <button
                       type="button"
                       class="category-button"
+                      [attr.aria-pressed]="
+                        selectedCategory.name === category.name
+                      "
                       (click)="selectCategory(category)"
                     >
                       {{ category.label }}
                     </button>
+
                   </td>
+
+                  <!-- AVAILABLE SIZES -->
 
                   <td>
 
                     <div class="size-list">
 
-                      @for (size of category.sizes; track size) {
+                      @for (
+                        size of category.sizes;
+                        track size
+                      ) {
 
                         <a
                           href="#contact"
@@ -83,7 +108,10 @@
 
                   </td>
 
+                  <!-- PRICE ENQUIRY -->
+
                   <td>
+
                     <a
                       href="#contact"
                       class="price-link"
@@ -91,6 +119,7 @@
                     >
                       Enquire
                     </a>
+
                   </td>
 
                 </tr>
@@ -104,12 +133,17 @@
         </div>
 
         <p class="table-note">
-          Custom tyre sizes are available subject to confirmation.
+
+          Custom tyre sizes are available
+          subject to confirmation.
+
         </p>
 
       </div>
 
+      <!-- ========================= -->
       <!-- WHY CHOOSE SLS -->
+      <!-- ========================= -->
 
       <div class="showcase-panel benefits-panel">
 
@@ -125,7 +159,12 @@
 
             <li>
 
-              <span class="check-icon">✓</span>
+              <span
+                class="check-icon"
+                aria-hidden="true"
+              >
+                ✓
+              </span>
 
               <span>{{ benefit }}</span>
 
@@ -147,29 +186,47 @@
           href="tel:+919515183137"
           class="call-button"
         >
-          Call for Current Price
+          ☎ Call for Current Price
         </a>
 
       </div>
 
-      <!-- REAL WORK GALLERY -->
+      <!-- ========================= -->
+      <!-- FULL WIDTH GALLERY -->
+      <!-- ========================= -->
 
-      <div class="showcase-panel gallery-panel" id="gallery">
+      <div
+        class="showcase-panel gallery-panel"
+        id="gallery"
+      >
 
-        <h3>Our Retreading Unit</h3>
+        <div class="gallery-heading">
 
-        <p class="panel-description">
-          Real work. Original photographs.
-        </p>
+          <h3>Our Retreading Gallery</h3>
+
+          <p class="panel-description">
+            Explore our original tyre retreading photographs.
+          </p>
+
+        </div>
+
+        <!-- GALLERY FILTERS -->
 
         <div class="gallery-filters">
 
-          @for (category of galleryCategories; track category) {
+          @for (
+            category of galleryCategories;
+            track category
+          ) {
 
             <button
               type="button"
-              [class.active]="selectedGalleryCategory === category"
-              [attr.aria-pressed]="selectedGalleryCategory === category"
+              [class.active]="
+                selectedGalleryCategory === category
+              "
+              [attr.aria-pressed]="
+                selectedGalleryCategory === category
+              "
               (click)="filterImages(category)"
             >
               {{ category }}
@@ -179,9 +236,14 @@
 
         </div>
 
+        <!-- GALLERY IMAGES -->
+
         <div class="gallery-grid">
 
-          @for (image of filteredImages; track image.id) {
+          @for (
+            image of filteredImages;
+            track image.id
+          ) {
 
             <button
               type="button"
@@ -190,20 +252,52 @@
               [attr.aria-label]="'View ' + image.alt"
             >
 
-              <img
-                [src]="image.src"
-                [alt]="image.alt"
-                loading="lazy"
-                (error)="hideMissingImage(image)"
-              >
+              <div class="gallery-image-wrapper">
+
+                <img
+                  [src]="image.src"
+                  [alt]="image.alt"
+                  loading="lazy"
+                  decoding="async"
+                  (error)="hideMissingImage(image)"
+                >
+
+              </div>
+
+              <div class="gallery-caption">
+
+                <strong>{{ image.category }}</strong>
+
+                <span>View Image →</span>
+
+              </div>
 
             </button>
 
           } @empty {
 
-            <p class="empty-gallery">
-              Photographs will be updated soon.
-            </p>
+            <div class="empty-gallery">
+
+              <p>
+                No photographs are currently available for
+                {{ selectedGalleryCategory === 'All'
+                  ? 'our gallery'
+                  : selectedGalleryCategory }}.
+              </p>
+
+              @if (selectedGalleryCategory !== 'All') {
+
+                <button
+                  type="button"
+                  class="view-all-button"
+                  (click)="filterImages('All')"
+                >
+                  View All Tyre Photos
+                </button>
+
+              }
+
+            </div>
 
           }
 
@@ -215,13 +309,16 @@
 
   </div>
 
-  <!-- FULL-SIZE IMAGE PREVIEW -->
+  <!-- ========================= -->
+  <!-- FULL IMAGE PREVIEW -->
+  <!-- ========================= -->
 
   <dialog
     #lightbox
     class="image-lightbox"
     aria-label="Gallery image preview"
     (click)="closeOnBackdrop($event, lightbox)"
+    (close)="selectedImage = null"
   >
 
     <button
