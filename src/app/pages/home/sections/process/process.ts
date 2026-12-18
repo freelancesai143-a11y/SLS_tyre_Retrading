@@ -41,7 +41,7 @@ export class Process {
       title: 'Curing',
       description:
         'The retreading material is bonded to the tyre casing through curing.',
-      image: 'images/04_clinet.jpeg',
+      image: 'images/04_cli.jpeg',
       alt: 'Tyre curing equipment used during the retreading process',
       imageAvailable: true
     },

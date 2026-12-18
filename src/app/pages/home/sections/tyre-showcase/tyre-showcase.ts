@@ -198,7 +198,7 @@ export class TyreShowcase {
       category: 'Heavy Duty Tyres',
       folder: 'heavy-duty',
       images: [
-        'hd_1.jpeg',
+        'new1.jpeg',
         'hd_2.jpeg',
         'hd_3.jpeg'
       ]

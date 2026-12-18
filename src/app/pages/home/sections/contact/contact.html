@@ -1,258 +1,417 @@
 <section class="contact-section" id="contact">
 
-  <div class="container contact-grid">
+  <div class="container contact-container">
 
-    <!-- Business Information -->
+    <div class="contact-grid">
 
-    <div class="contact-info">
+      <!-- ========================= -->
+      <!-- LEFT: CONTACT INFORMATION -->
+      <!-- ========================= -->
 
-      <div class="section-label">
-        <span></span>
-        GET IN TOUCH
-      </div>
+      <div class="contact-info">
 
-      <h2>
-        Ready to Get<br>
-        Rolling Again?
-      </h2>
+        <span class="eyebrow">
+          GET IN TOUCH
+        </span>
 
-      <p class="contact-description">
-        Contact SLS Tyre Retreading Unit for
-        tyre retreading requirements, available
-        sizes and current quotations.
-      </p>
+        <h2>
+          Ready to Get
+          Rolling Again?
+        </h2>
 
-      <!-- Phone -->
+        <p class="contact-description">
 
-      <div class="contact-item">
+          Contact SLS Tyre Retreading Unit for tyre
+          retreading requirements, available sizes
+          and current quotations.
 
-        <span class="contact-icon">☎</span>
+        </p>
 
-        <div>
+        <div class="contact-details">
 
-          <h3>Phone Number</h3>
+          <!-- PHONE NUMBER -->
 
-          <a href="tel:+919515183137">
-            +91 95151 83137
-          </a>
+          <div class="contact-item">
+
+            <span class="contact-icon">☎</span>
+
+            <div>
+
+              <h4>Phone Number</h4>
+
+              <a [href]="'tel:' + phoneLink">
+                {{ phoneNumber }}
+              </a>
+
+            </div>
+
+          </div>
+
+          <!-- WHATSAPP -->
+
+          <div class="contact-item">
+
+            <span class="contact-icon">✆</span>
+
+            <div>
+
+              <h4>WhatsApp Enquiries</h4>
+
+              <a
+                [href]="whatsappUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Chat with Our Team
+              </a>
+
+            </div>
+
+          </div>
+
+          <!-- EMAIL -->
+
+          <div class="contact-item">
+
+            <span class="contact-icon">✉</span>
+
+            <div>
+
+              <h4>Email Address</h4>
+
+              <a [href]="'mailto:' + email">
+                {{ email }}
+              </a>
+
+            </div>
+
+          </div>
+
+          <!-- BUSINESS ADDRESS -->
+
+          <div class="contact-item">
+
+            <span class="contact-icon">📍</span>
+
+            <div>
+
+              <h4>Visit Our Unit</h4>
+
+              <p>
+                SLS Tyre Retreading Unit
+              </p>
+
+              <p>
+                D.R. No. 19-1033/A,
+                Sagar Road, Miryalaguda,
+                Nalgonda District,
+                Telangana – 508207, India.
+              </p>
+
+              <a
+                [href]="googleMapsUrl"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="directions-link"
+              >
+                Get Directions on Google Maps →
+              </a>
+
+            </div>
+
+          </div>
+
+          <!-- SHOP TIMINGS -->
+
+          <div class="contact-item">
+
+            <span class="contact-icon">◷</span>
+
+            <div>
+
+              <h4>Shop Timings</h4>
+
+              <p>
+                Monday – Saturday: 9 AM – 8 PM
+              </p>
+
+              <p class="closed-day">
+                Sunday: Closed
+              </p>
+
+            </div>
+
+          </div>
 
         </div>
 
       </div>
 
-      <!-- WhatsApp -->
+      <!-- ========================= -->
+      <!-- RIGHT: REQUEST A QUOTE -->
+      <!-- ========================= -->
 
-      <div class="contact-item">
+      <div class="quote-card">
 
-        <span class="contact-icon">✉</span>
+        <h3>Request a Quote</h3>
 
-        <div>
+        <p class="quote-description">
+          Share your tyre requirements with our team.
+        </p>
 
-          <h3>WhatsApp Enquiries</h3>
+        <form
+          [formGroup]="quoteForm"
+          (ngSubmit)="submitQuote()"
+          novalidate
+        >
 
-          <a
-            href="https://wa.me/919515183137"
-            target="_blank"
-            rel="noopener noreferrer">
+          <div class="form-grid">
 
-            Chat with Our Team
+            <!-- CUSTOMER NAME -->
 
-          </a>
+            <div class="form-group full-width">
 
-        </div>
+              <label for="quote-name">
+                Your Name *
+              </label>
 
-      </div>
+              <input
+                type="text"
+                id="quote-name"
+                formControlName="name"
+                placeholder="Enter your name"
+                autocomplete="name"
+                maxlength="80"
+                [class.invalid]="
+                  f.name.invalid && f.name.touched
+                "
+              >
 
-      <!-- Address -->
+              @if (f.name.invalid && f.name.touched) {
 
-      <div class="contact-item">
+                <small class="error-message">
+                  Please enter your name.
+                </small>
 
-        <span class="contact-icon">⌖</span>
+              }
 
-        <div>
+            </div>
 
-          <h3>Visit Our Unit</h3>
+            <!-- TYRE CATEGORY -->
 
-          <address>
+            <div class="form-group full-width">
 
-            D.R. No. 19-1033/A, Sagar Road,<br>
-            Miryalaguda, Nalgonda District,<br>
-            Telangana - 508207, India.
+              <label for="quote-category">
+                Tyre Category *
+              </label>
 
-          </address>
+              <select
+                id="quote-category"
+                formControlName="category"
+                [class.invalid]="
+                  f.category.invalid &&
+                  f.category.touched
+                "
+              >
 
-          <a
-            class="map-link"
-            href="https://www.google.com/maps/search/?api=1&query=SLS+Tyre+Retreading+Unit+Sagar+Road+Miryalaguda"
-            target="_blank"
-            rel="noopener noreferrer">
+                <option value="" disabled>
+                  Select tyre category
+                </option>
 
-            Get Directions
+                @for (
+                  category of categories;
+                  track category.value
+                ) {
 
-          </a>
+                  <option [value]="category.value">
 
-        </div>
+                    {{ category.label }}
+
+                  </option>
+
+                }
+
+              </select>
+
+              @if (
+                f.category.invalid &&
+                f.category.touched
+              ) {
+
+                <small class="error-message">
+                  Please select a tyre category.
+                </small>
+
+              }
+
+            </div>
+
+            <!-- TYRE SIZE -->
+
+            <div class="form-group">
+
+              <label for="quote-size">
+                Tyre Size
+              </label>
+
+              <input
+                type="text"
+                id="quote-size"
+                formControlName="tyreSize"
+                placeholder="Example: 10.00-20"
+                maxlength="60"
+              >
+
+            </div>
+
+            <!-- QUANTITY -->
+
+            <div class="form-group">
+
+              <label for="quote-quantity">
+                Quantity *
+              </label>
+
+              <input
+                type="number"
+                id="quote-quantity"
+                formControlName="quantity"
+                min="1"
+                step="1"
+                [class.invalid]="
+                  f.quantity.invalid &&
+                  f.quantity.touched
+                "
+              >
+
+              @if (
+                f.quantity.invalid &&
+                f.quantity.touched
+              ) {
+
+                <small class="error-message">
+                  Enter a valid whole number.
+                </small>
+
+              }
+
+            </div>
+
+            <!-- MESSAGE -->
+
+            <div class="form-group full-width">
+
+              <label for="quote-message">
+                Additional Requirements
+              </label>
+
+              <textarea
+                id="quote-message"
+                formControlName="message"
+                rows="4"
+                maxlength="500"
+                placeholder="Tell us about your tyre requirements..."
+              ></textarea>
+
+              <small class="character-count">
+                {{ f.message.value.length }}/500
+              </small>
+
+            </div>
+
+          </div>
+
+          <!-- FORM ACTIONS -->
+
+          <div class="form-actions">
+
+            <button
+              type="submit"
+              class="whatsapp-submit"
+            >
+              Continue on WhatsApp
+            </button>
+
+            <button
+              type="button"
+              class="reset-button"
+              (click)="resetForm()"
+            >
+              Reset
+            </button>
+
+          </div>
+
+          <p class="form-note">
+
+            WhatsApp will open with your quotation
+            request ready for you to review and send.
+
+          </p>
+
+        </form>
 
       </div>
 
     </div>
 
-    <!-- Enquiry Form -->
+    <!-- ========================= -->
+    <!-- SOCIAL MEDIA SECTION -->
+    <!-- ========================= -->
 
-    <div class="form-container">
+    <div class="contact-social-section">
 
-      <h3>Request a Quote</h3>
+      <div class="social-heading">
 
-      <p class="form-description">
-        Share your tyre requirements with our team.
-      </p>
+        <h3>Connect With Us</h3>
 
-      <form
-        [formGroup]="quoteForm"
-        (ngSubmit)="sendWhatsApp()">
-
-        <!-- Customer Name -->
-
-        <div class="form-group">
-
-          <label for="name">Your Name *</label>
-
-          <input
-            id="name"
-            type="text"
-            autocomplete="name"
-            formControlName="name"
-            placeholder="Enter your name">
-
-          @if (quoteForm.controls.name.touched &&
-               quoteForm.controls.name.invalid) {
-
-            <small class="error">
-              Please enter your name.
-            </small>
-
-          }
-
-        </div>
-
-        <!-- Tyre Category -->
-
-        <div class="form-group">
-
-          <label for="category">Tyre Category *</label>
-
-          <select
-            id="category"
-            formControlName="category">
-
-            <option value="">Select tyre category</option>
-
-            @for (category of tyreCategories;
-                  track category.value) {
-
-              <option [value]="category.value">
-                {{ category.label }}
-              </option>
-
-            }
-
-          </select>
-
-          @if (quoteForm.controls.category.touched &&
-               quoteForm.controls.category.invalid) {
-
-            <small class="error">
-              Please select a tyre category.
-            </small>
-
-          }
-
-        </div>
-
-        <div class="form-row">
-
-          <!-- Tyre Size -->
-
-          <div class="form-group">
-
-            <label for="tyreSize">Tyre Size</label>
-
-            <input
-              id="tyreSize"
-              type="text"
-              formControlName="tyreSize"
-              placeholder="Example: 10.00-20">
-
-          </div>
-
-          <!-- Quantity -->
-
-          <div class="form-group">
-
-            <label for="quantity">Quantity *</label>
-
-            <input
-              id="quantity"
-              type="number"
-              min="1"
-              step="1"
-              formControlName="quantity">
-
-            @if (quoteForm.controls.quantity.touched &&
-                 quoteForm.controls.quantity.invalid) {
-
-              <small class="error">
-                Enter a valid whole number.
-              </small>
-
-            }
-
-          </div>
-
-        </div>
-
-        <!-- Additional Details -->
-
-        <div class="form-group">
-
-          <label for="message">
-            Additional Requirements
-          </label>
-<textarea
-  id="message"
-  rows="4"
-  formControlName="message"
-  placeholder="Tell us about your tyre requirements..."></textarea>
-
-        </div>
-
-        <!-- Form Buttons -->
-
-        <div class="form-buttons">
-
-          <button type="submit" class="submit-btn">
-            Continue on WhatsApp
-          </button>
-
-          <button
-            type="button"
-            class="reset-btn"
-            (click)="resetForm()">
-
-            Reset
-
-          </button>
-
-        </div>
-
-        <p class="form-note">
-
-          WhatsApp will open with your quotation
-          request ready for you to review and send.
-
+        <p>
+          Follow our work, explore tyre tips and
+          stay connected with SLS Tyre Retreading Unit.
         </p>
 
-      </form>
+      </div>
+
+      <div class="contact-social-grid">
+
+        @for (
+          social of socialLinks;
+          track social.name
+        ) {
+
+          @if (social.url) {
+
+            <a
+              class="contact-social-card"
+              [href]="social.url"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+
+             <span
+  [class]="'social-icon ' + social.className"
+  aria-hidden="true"
+>
+  <i [class]="social.icon"></i>
+</span>
+
+              <div class="social-content">
+
+                <h4>{{ social.name }}</h4>
+
+                <p>{{ social.description }}</p>
+
+              </div>
+
+              <span class="social-arrow">→</span>
+
+            </a>
+
+          }
+
+        }
+
+      </div>
 
     </div>
 
